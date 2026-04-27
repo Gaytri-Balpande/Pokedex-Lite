@@ -71,7 +71,7 @@ function Index() {
   });
 
   const setSearch = (patch: Partial<{ q: string; type: string; page: number; favs: boolean }>) => {
-    navigate({ search: (prev) => ({ ...prev, ...patch }), replace: true });
+    navigate({ search: (prev: Record<string, unknown>) => ({ ...prev, ...patch }), replace: true });
   };
 
   const loading = allNames.isLoading || (!!type && typeFilter.isLoading);
