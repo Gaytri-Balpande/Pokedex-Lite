@@ -35,9 +35,6 @@ export async function fetchTypes(): Promise<TypeOption[]> {
     .map((t) => ({ name: t.name }));
 }
 
-// Fetch a single page (using only basic name+url, then fetch types per item).
-// To keep things fast, we paginate over the full list (~1300) and only fetch
-// detail (for types) for the visible page.
 let allListCache: { name: string; id: number }[] | null = null;
 
 export async function fetchAllNames() {
